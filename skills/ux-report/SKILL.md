@@ -34,7 +34,7 @@ A finding is **fixed** only when the change is in the working tree or branch **a
 
 Work dir: `<scratchpad>/ux-report/<slug>/` with `shots/` inside. Never inside a repository.
 
-- **Before** shots: copy from the review's evidence dir (`settled-1440.png`, state shots). For a re-review, the previous report's shots are already published (see §7).
+- **Before** shots: copy from the review's evidence dir (`settled-1440.png`, state shots). They are full-page; take the after shots full-page too. For a re-review, the previous report's shots are already published (see §7).
 - **After** shots: for every fixed finding, recapture the same route, viewport and state as its before shot, after the change. Same viewport as the before shot, or the pair is not comparable.
 - Name keys by screen and state: `dash-empty`, `dash-empty-after`, `popup-de-after`. The key is the file name without extension.
 - Convert to JPEG and cap the width at 1600px to stay far under the 16MB page limit:
@@ -45,7 +45,9 @@ Work dir: `<scratchpad>/ux-report/<slug>/` with `shots/` inside. Never inside a 
 
 Each finding may carry `pin: { shot, x, y }`, x and y in percent of the image. Open findings pin to the current (before) shot, fixed findings to the after shot, on the element the finding is about.
 
-With a live browser, measure, don't guess. On the page as captured, run for each element. It measures the element's content (its text and child elements), so a full-width line of text pins on its words, not on the empty middle of the line; inputs, images and empty elements use their own box.
+**From the review's measurements, when it has them.** If the evidence dir has `metrics.json` and the finding has a `ref`, the pin is that entry's `pin` — `[x, y]`, already in percent of the full-page shot. `m4` or `t1` → `metrics.json`, on `settled-1440`; `dark.t1` → `metrics-dark.json`, on `dark-1440`; `s2.m4` → `s2-metrics.json`, on `s2-settled-1440`. No browser needed. For an after shot, run the review's `measure.js` on the fixed page and find the element again by its `sel`.
+
+Findings with `ref: none`, and reviews without `metrics.json`, are measured by hand. With a live browser, measure, don't guess. On the page as captured, run for each element. It measures the element's content (its text and child elements), so a full-width line of text pins on its words, not on the empty middle of the line; inputs, images and empty elements use their own box.
 
 ```js
 // full-page screenshot
@@ -116,7 +118,7 @@ Copy `assets/example.data.json` for the shape and replace every value, theme and
 | `verifiedNote` | One sentence under the chips, e.g. what the E2E run covered |
 | `unverifiable` | A list of what could not be checked: screen readers, zoom, states not reached |
 
-`laws` names the UX law(s) the finding breaks, shown as a chip on the card and in the viewer: "Hick's law", "Fitts's law", "Visibility of system status". Take them from the laws lens's basis for that finding (and any law another lens cites); never invent one for a finding no lens tied to a law. Leave WCAG criteria, Nielsen heuristics and funnel stages in `basis`. Fixed findings keep the law they broke.
+`laws` names the UX law(s) the finding breaks, shown as a chip on the card and in the viewer: "Hick's law", "Fitts's law", "Visibility of system status". Take them from the laws lens's basis for that finding (and any law another lens cites); never invent one for a finding no lens tied to a law. Leave WCAG criteria, Nielsen heuristics and funnel stages in `basis`, after the report's evidence type when it gives one: "measured · WCAG 1.4.3 Contrast". Fixed findings keep the law they broke.
 
 `group` is the page or area ("Dashboard", "Sign-up flow"); with more than one group the lists get group filters, and pairs are grouped under it. `lensTotal` is the number of lenses that ran (default 5), the denominator for "Flagged by n/5".
 

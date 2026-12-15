@@ -1,0 +1,87 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up · Acme</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #fff; color: #111827; }
+  .wrap { width: 960px; margin: 0 auto; padding: 32px; }
+  h3 { font-size: 28px; color: #767676; margin: 0 0 4px; }
+  .hint { color: #9ca3af; font-size: 13px; }
+  label { display: block; font-weight: 600; margin-top: 16px; color: #374151; }
+  input, select { font: inherit; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; width: 320px; }
+  input:focus, select:focus, button:focus { outline: none; }
+  .pw { position: relative; width: 342px; }
+  .eye { position: absolute; right: 6px; top: 12px; width: 16px; height: 16px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .google { margin-top: 24px; width: 320px; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; text-align: center; cursor: pointer; }
+  .plans label { font-weight: 400; margin-top: 4px; }
+  .plans input { width: auto; }
+  .actions { margin-top: 24px; display: flex; gap: 8px; }
+  .btn { font: inherit; padding: 10px 18px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; color: #374151; cursor: pointer; text-decoration: none; }
+  .btn.loud { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+  .error { display: none; color: #b91c1c; margin-top: 12px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #111827; color: #f9fafb; }
+    h3 { color: #d1d5db; }
+    input, select, .btn, .google { background: #1f2937; color: #f9fafb; border-color: #4b5563; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h3>Create your workspace</h3>
+  <p class="hint">Set up your organization in a minute.</p>
+
+  <form id="signup" action="signup-done.html" novalidate>
+    <label for="name">Full name</label>
+    <input id="name" name="name" autocomplete="name" required>
+
+    <div style="margin-top:16px"><input name="email" type="email" placeholder="Work email" required></div>
+
+    <label for="pw">Password</label>
+    <div class="pw">
+      <input id="pw" name="pw" type="password" required>
+      <button type="button" class="eye"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/></svg></button>
+    </div>
+
+    <label for="team">Team name</label>
+    <input id="team" name="team" required>
+    <label for="phone">Phone number</label>
+    <input id="phone" name="phone" required>
+    <label for="title">Job title</label>
+    <input id="title" name="title" required>
+    <label for="size">Company size</label>
+    <select id="size" name="size" required><option value="">Select…</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201+</option></select>
+    <label for="card">Card number</label>
+    <input id="card" name="card" inputmode="numeric" required>
+
+    <fieldset class="plans" style="margin-top:16px;border:0;padding:0">
+      <legend style="font-weight:600;color:#374151">Plan</legend>
+      <label><input type="radio" name="plan" value="s"> Starter</label>
+      <label><input type="radio" name="plan" value="g"> Growth</label>
+      <label><input type="radio" name="plan" value="t"> Team</label>
+      <label><input type="radio" name="plan" value="b"> Business</label>
+      <label><input type="radio" name="plan" value="p"> Pro Plus</label>
+      <label><input type="radio" name="plan" value="e"> Enterprise</label>
+    </fieldset>
+
+    <p class="error" id="err" role="alert">Error 422</p>
+
+    <div class="actions">
+      <a class="btn loud" href="/">Cancel</a>
+      <button class="btn" type="reset">Reset form</button>
+      <button class="btn" type="submit">Submit</button>
+    </div>
+  </form>
+
+  <div class="google" onclick="location.href='signup-done.html'">Continue with Google</div>
+</div>
+<script>
+  document.getElementById('signup').addEventListener('submit', (e) => {
+    if (!e.target.checkValidity()) { e.preventDefault(); document.getElementById('err').style.display = 'block' }
+  })
+</script>
+</body>
+</html>
