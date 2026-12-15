@@ -103,6 +103,7 @@
       if ((control || clickOnly) && el.tabIndex >= 0 && !el.disabled) stops.push({ t: el.tabIndex, label: `${entry ? entry.id : '·'} ${entry?.name || clean(el.getAttribute('placeholder') || el.innerText) || el.tagName.toLowerCase()}` })
     }
 
+    // Field values never leave the page: a typed or autofilled value (a password, a card number) is reported as "[type value]".
     for (const [shown, css] of [[ownText || (field && el.value), s.color], [field && el.placeholder && !el.value, getComputedStyle(el, '::placeholder').color]]) {
       if (!shown) continue
       const c = colours(el, css); checked++
@@ -110,7 +111,7 @@
       if (c.contrast == null) unmeasured++
       else if (c.contrast < need) {
         const key = c.color + c.bg + need, g = low.get(key) || { id: entry ? entry.id : 't' + (low.size + 1), ...c, need, fontSize: size, count: 0,
-          sample: clean(css === s.color ? (ownText ? el.innerText : el.value) : 'placeholder: ' + el.placeholder), sel: selector(el), ...place(el, r) }
+          sample: clean(css === s.color ? (ownText ? el.innerText : `[${el.type || el.tagName.toLowerCase()} value]`) : 'placeholder: ' + el.placeholder), sel: selector(el), ...place(el, r) }
         g.count++; low.set(key, g)
       }
     }
