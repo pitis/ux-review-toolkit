@@ -1,0 +1,68 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacts · Acme</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #f9fafb; color: #111827; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+  header { display: flex; align-items: baseline; gap: 12px; }
+  h1 { font-size: 24px; margin: 0; }
+  .count { color: #4b5563; }
+  .bar { display: flex; gap: 6px; margin: 16px 0; align-items: center; }
+  .bar input { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 6px; }
+  .ico { width: 32px; height: 32px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; }
+  .import { width: 70px; overflow: hidden; white-space: nowrap; font: inherit; padding: 6px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; }
+  .plain { font: inherit; padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+  tr.head td { font-weight: 700; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .dot.on { background: #16a34a; } .dot.off { background: #dc2626; }
+  .row-actions a { font-size: 11px; margin-right: 2px; color: #4f46e5; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Contacts</h1>
+    <span class="count">0 contacts</span>
+  </header>
+
+  <div class="bar">
+    <label for="q" style="position:absolute;left:-9999px">Search contacts</label>
+    <input id="q" type="search" placeholder="Search contacts">
+
+    <button class="ico"><svg width="14" height="14"><rect width="14" height="14"/></svg></button>
+    <button class="ico"><svg width="14" height="14"><circle cx="7" cy="7" r="7"/></svg></button>
+    <button class="ico"><svg width="14" height="14"><rect width="14" height="6"/></svg></button>
+    <button class="ico"><svg width="14" height="14"><circle cx="7" cy="7" r="4"/></svg></button>
+    <button class="ico"><svg width="14" height="14"><rect width="6" height="14"/></svg></button>
+    <button class="ico"><svg width="14" height="14"><rect y="4" width="14" height="6"/></svg></button>
+    <button class="ico"><svg width="14" height="14"><circle cx="7" cy="7" r="2"/></svg></button>
+    <button class="ico"><svg width="14" height="14"><rect x="4" width="6" height="14"/></svg></button>
+    <button class="import">Import contacts from a CSV file</button>
+    <button class="plain">Export</button>
+    <button class="plain" onclick="document.querySelector('tbody').innerHTML=''">Delete all</button>
+  </div>
+
+  <table>
+
+    <tbody class="headrow"><tr class="head"><td>Name</td><td>Email</td><td>usr_status_enum</td><td></td></tr></tbody>
+    <tbody id="rows">
+      <tr><td>Ada Park</td><td>ada@example.com</td><td><span class="dot on"></span></td><td class="row-actions"><a href="#e1">e</a><a href="#x1">x</a></td></tr>
+      <tr><td>Ben Ortiz</td><td>ben@example.com</td><td><span class="dot off"></span></td><td class="row-actions"><a href="#e2">e</a><a href="#x2">x</a></td></tr>
+      <tr><td>Chi Okafor</td><td>chi@example.com</td><td><span class="dot on"></span></td><td class="row-actions"><a href="#e3">e</a><a href="#x3">x</a></td></tr>
+    </tbody>
+  </table>
+</main>
+<script>
+  document.getElementById('q').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase()
+    for (const tr of document.querySelectorAll('#rows tr')) tr.hidden = !tr.textContent.toLowerCase().includes(q)
+  })
+</script>
+</body>
+</html>
